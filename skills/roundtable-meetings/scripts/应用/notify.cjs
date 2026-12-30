@@ -27,7 +27,7 @@ async function main(){
     if(record.target!==target)throw Error('通知发送时的目标与当前配置不同');
     const checked=record.id?await execute(bridge,['receipt',record.id]):null;
     const res=await run('pwsh',['-NoLogo','-NoProfile','-NonInteractive','-Command',
-      '& (Join-Path (Split-Path -Parent $env:BX_MEETING_BRIDGE) "verify-delivery.ps1") -Target $env:BX_TARGET -After ([int]$env:BX_CURSOR) -BodyFile $env:BX_BODY | ConvertTo-Json -Compress'],{
+      '[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$OutputEncoding=[Console]::OutputEncoding;& (Join-Path (Split-Path -Parent $env:BX_MEETING_BRIDGE) "verify-delivery.ps1") -Target $env:BX_TARGET -After ([int]$env:BX_CURSOR) -BodyFile $env:BX_BODY | ConvertTo-Json -Compress'],{
       timeout:20000,shell:false,windowsHide:true,encoding:'utf8',env:{...process.env,BX_MEETING_BRIDGE:bridge,BX_TARGET:target,BX_CURSOR:String(record.before),BX_BODY:record.message}});
     const mark=JSON.parse(res.stdout);
     return result({transport:checked?.status||'unknown',readback:mark.match,step:mark.step});

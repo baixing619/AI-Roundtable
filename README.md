@@ -4,6 +4,8 @@
 
 [下载 Windows 技能包](https://github.com/baixing619/AI-Roundtable/releases/latest/download/roundtable-meetings.zip) · [查看 Skill](skills/roundtable-meetings/SKILL.md) · [接入指南](skills/roundtable-meetings/references/接入与运行.md) · [English](#english)
 
+![AI圆桌会议实机界面，模拟席位在画布上对比两种反应，投票结果为并列](docs/roundtable.jpg)
+
 假设你在做一段动画。门铃响了，等人的角色应该先动耳朵，还是先抬眼？
 
 在小会里，分镜可以直接回复剪辑的原话。你也能补一句「先别让他回头」。需要比较两个版本时，开一场大会，把动作顺序画在同一张画布上，再决定先试哪一版。
