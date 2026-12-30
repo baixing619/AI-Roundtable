@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI圆桌会议</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/canvas.css">
+<script defer src="/icons.js"></script>
+<script defer src="/canvas.js"></script>
+<script defer src="/process.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="layout" id="layout">
+  <aside id="sidebar" aria-label="会场和历史">
+    <div class="brand"><img src="/logo.svg" alt="" width="36" height="36"><strong>AI圆桌会议</strong>
+      <button class="icon add" aria-label="新建会议" title="新建会议" data-cmd="new" data-icon="plus"></button>
+      <button class="icon mobile" aria-label="收起会议列表" data-cmd="menu" data-icon="close"></button>
+    </div>
+    <label class="search"><span data-icon="search"></span><input id="finder" aria-label="搜索会议" type="search" placeholder="搜索议题或会议编号" autocomplete="off"><kbd>/</kbd></label>
+    <div class="filters" id="filters" aria-label="会议类型">
+      <button data-filter="all" aria-pressed="true">全部</button><button data-filter="council" aria-pressed="false">讨论会</button><button data-filter="congress" aria-pressed="false">大会</button>
+    </div>
+    <nav id="rooms" aria-label="历次会议"><p class="side-note">正在连接本机会场…</p></nav>
+    <div class="connection"><span id="led"></span><span id="network">正在连接</span>
+      <button id="refresh" data-cmd="refresh" title="重新连接并更新会议列表" aria-label="刷新会议" class="icon" data-icon="refresh"></button>
+    </div>
+  </aside>
+  <div class="shade" data-cmd="menu"></div>
+  <main>
+    <header class="top">
+      <div class="meta">
+        <button class="icon mobile" data-cmd="menu" aria-label="打开会议列表" data-icon="menu"></button>
+        <div id="stamp">研究会议</div>
+        <div class="flex"></div>
+        <button data-cmd="live" id="goLive" hidden><span class="dot"></span><span id="goTitle">回到进行中</span></button>
+        <button data-cmd="expand" class="icon wide" title="收起侧栏" aria-label="收起侧栏" data-icon="panel"></button>
+      </div>
+      <div class="title"><h1 id="title">正在打开会场</h1><span id="phase" hidden></span></div>
+      <div class="head-tools">
+        <div id="tabs" class="tabs" role="group" aria-label="会议视图"></div>
+        <div id="count"></div>
+        <div class="flex"></div>
+        <button id="subject" data-cmd="topic" class="line-button" hidden><span data-icon="sheet"></span><span>查看议题</span></button>
+        <button id="source" data-cmd="source" class="line-button" hidden><span data-icon="sheet"></span><span>查看原文</span></button>
+      </div>
+    </header>
+    <section id="progress" hidden aria-label="大会进度"></section>
+    <div id="notice" role="status" hidden></div>
+    <section id="pane" tabindex="-1" aria-label="本场内容"><div id="board"></div></section>
+    <div id="updatebar" hidden><button data-cmd="newposts"></button></div>
+    <footer id="composer" hidden>
+      <div id="quote" hidden></div>
+      <div class="compose-row">
+        <button id="identity" data-cmd="identity" title="切换本机座位"></button>
+        <div class="input-bar">
+          <textarea id="message" maxlength="12000" rows="1" aria-label="向本场发言" placeholder="向全体发言…"></textarea>
+          <span id="hint" title="按 Ctrl 或 Cmd + Enter 发送">Ctrl ↵</span>
+          <button id="send" data-cmd="send" aria-label="发送" disabled><span>发送</span><span data-icon="send"></span></button>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+<dialog id="sheet" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon" data-icon="close" data-cmd="dismiss" aria-label="关闭"></button></div><div id="dialog-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请使用启用 JavaScript 的浏览器打开本机会场。</noscript>
+</body>
+</html>

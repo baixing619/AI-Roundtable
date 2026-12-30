@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI圆桌会议"
+  short_description: "让多个会话直接互读发言，小会自由讨论，大会共享画布、三轮提交和投票"
+  default_prompt: "使用 $roundtable-meetings 组织多席讨论，向我提供实时会场入口。"

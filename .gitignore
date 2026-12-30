@@ -1,0 +1,10 @@
+**/运行/
+**/临时/
+**/会议资料/
+**/node.exe
+**/node/
+**/node_modules/
+*.log
+*.tmp
+.env
+.env.*
